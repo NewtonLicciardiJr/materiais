@@ -1,0 +1,281 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Tue Dec  8 21:56:09 2026
+# Process ID: 9676
+# Current directory: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_cond_z2_0_synth_1
+# Command line: vivado.exe -log central_perimetral_cond_z2_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source central_perimetral_cond_z2_0.tcl
+# Log file: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_cond_z2_0_synth_1/central_perimetral_cond_z2_0.vds
+# Journal file: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_cond_z2_0_synth_1\vivado.jou
+#-----------------------------------------------------------
+source central_perimetral_cond_z2_0.tcl -notrace
+Command: synth_design -top central_perimetral_cond_z2_0 -part xc7a35tcpg236-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 22664 
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 384.352 ; gain = 101.551
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'central_perimetral_cond_z2_0' [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_cond_z2_0/synth/central_perimetral_cond_z2_0.vhd:72]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter DEBOUNCE_MS bound to: 5 - type: integer 
+	Parameter A_ACTIVE_LOW bound to: 1 - type: bool 
+	Parameter A_HOLD_MS bound to: 0 - type: integer 
+	Parameter B_ACTIVE_LOW bound to: 0 - type: bool 
+	Parameter B_HOLD_MS bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'cond_zona' declared at 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/cond_zona.vhd:10' bound to instance 'U0' of component 'cond_zona' [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_cond_z2_0/synth/central_perimetral_cond_z2_0.vhd:113]
+INFO: [Synth 8-638] synthesizing module 'cond_zona' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/cond_zona.vhd:34]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter DEBOUNCE_MS bound to: 5 - type: integer 
+	Parameter A_ACTIVE_LOW bound to: 1 - type: bool 
+	Parameter A_HOLD_MS bound to: 0 - type: integer 
+	Parameter B_ACTIVE_LOW bound to: 0 - type: bool 
+	Parameter B_HOLD_MS bound to: 0 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'sync_debounce' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:26]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter DEBOUNCE_MS bound to: 5 - type: integer 
+	Parameter HOLD_MS bound to: 0 - type: integer 
+	Parameter ACTIVE_LOW bound to: 1 - type: bool 
+WARNING: [Synth 8-6014] Unused sequential element hold_cnt_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:44]
+INFO: [Synth 8-256] done synthesizing module 'sync_debounce' (1#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:26]
+INFO: [Synth 8-638] synthesizing module 'sync_debounce__parameterized0' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:26]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter DEBOUNCE_MS bound to: 5 - type: integer 
+	Parameter HOLD_MS bound to: 0 - type: integer 
+	Parameter ACTIVE_LOW bound to: 0 - type: bool 
+WARNING: [Synth 8-6014] Unused sequential element hold_cnt_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:44]
+INFO: [Synth 8-256] done synthesizing module 'sync_debounce__parameterized0' (1#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/sync_debounce.vhd:26]
+INFO: [Synth 8-256] done synthesizing module 'cond_zona' (2#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/cond_zona.vhd:34]
+INFO: [Synth 8-256] done synthesizing module 'central_perimetral_cond_z2_0' (3#1) [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_cond_z2_0/synth/central_perimetral_cond_z2_0.vhd:72]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 438.941 ; gain = 156.141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 438.941 ; gain = 156.141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 438.941 ; gain = 156.141
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 438.941 ; gain = 156.141
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 9     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 9     
+	   7 Input      1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module sync_debounce 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 3     
+Module sync_debounce__parameterized0 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 3     
+Module cond_zona 
+Detailed RTL Component Info : 
++---Muxes : 
+	   7 Input      1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    15|
+|2     |LUT1   |     4|
+|3     |LUT3   |     1|
+|4     |LUT4   |    14|
+|5     |LUT5   |     7|
+|6     |LUT6   |     6|
+|7     |FDRE   |    66|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------+--------------------------------+------+
+|      |Instance |Module                          |Cells |
++------+---------+--------------------------------+------+
+|1     |top      |                                |   113|
+|2     |  U0     |cond_zona                       |   112|
+|3     |    u_a  |sync_debounce                   |    38|
+|4     |    u_b  |sync_debounce__parameterized0   |    37|
+|5     |    u_f  |sync_debounce__parameterized0_0 |    37|
++------+---------+--------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+Synthesis Optimization Complete : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 577.207 ; gain = 294.406
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 15 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+18 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 676.391 ; gain = 406.750
+WARNING: [Constraints 18-5210] No constraint will be written out.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_cond_z2_0_synth_1/central_perimetral_cond_z2_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1178.539 ; gain = 502.148
+INFO: [Coretcl 2-1174] Renamed 4 cell refs.
+WARNING: [Constraints 18-5210] No constraint will be written out.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_cond_z2_0_synth_1/central_perimetral_cond_z2_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file central_perimetral_cond_z2_0_utilization_synth.rpt -pb central_perimetral_cond_z2_0_utilization_synth.pb
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1179.844 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 21:56:36 2026...

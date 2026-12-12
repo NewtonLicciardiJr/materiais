@@ -12,4 +12,4 @@ _em breve_
 _em breve_
 
 ## Sistemas Embarcados
-_em breve_
+- [Protótipos do 2.º semestre de 2026](sistemas_embarcados_prototipo_s2_2026/) — centrais de alarme perimétrico de 4 zonas (FPGA Basys 3 + ESP32 + nuvem) dos 4 grupos, com relatórios, código e histórico Git preservados

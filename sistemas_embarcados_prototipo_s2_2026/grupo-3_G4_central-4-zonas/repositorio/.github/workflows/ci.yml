@@ -1,0 +1,85 @@
+# Testes automáticos de cada parte do projeto, em todo pull request (e na main).
+# Nada aqui usa senha ou nuvem: tudo roda com simulação ou servidores falsos.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fpga:
+    name: FPGA (VHDL-93 + testbench)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ghdl
+      - name: top_g4 (o circuito da placa) com uma ESP32 de mentira
+        working-directory: fpga
+        run: |
+          mkdir -p /tmp/wg4
+          for f in src/tick_1ms.vhd src/condiciona_sensor.vhd src/mef_zona.vhd src/zona1.vhd src/zona2.vhd \
+                   src/zona3.vhd src/zona4.vhd src/mef_central.vhd src/Display.vhd src/top_g4.vhd sim/tb_ponte.vhd; do
+            ghdl -a --std=93c --workdir=/tmp/wg4 $f
+          done
+          ghdl -e --std=93c --workdir=/tmp/wg4 tb_ponte
+          ghdl -r --std=93c --workdir=/tmp/wg4 tb_ponte --stop-time=100ms 2>&1 | tee /tmp/tbp.log | grep -E "ok |ERRO|FIM"
+          grep -q "FIM: 0 erro" /tmp/tbp.log
+
+  esp32:
+    name: ESP32 ponte (placa esp32 atual e core 2) + .bin único
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-ponte-${{ hashFiles('esp32/ponte_nuvem_g4/platformio.ini') }}
+      - name: Compila com o secrets.h do gerar_secrets.py (dados de mentira)
+        run: |
+          pip install -q platformio esptool
+          printf 'MQTT_HOST=exemplo.emqxsl.com\nMQTT_PORTA=8883\nMQTT_PREFIXO=g4\nWIFI_SSID=rede\nWIFI_SENHA=senha\nESP_MQTT_SENHA=x\n' > .env
+          printf -- '-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n' > esp32/ca_de_teste.crt
+          python3 esp32/gerar_secrets.py
+          test -s esp32/ponte_nuvem_g4/secrets.h
+          pio run -d esp32/ponte_nuvem_g4 -e core2
+          bash esp32/gerar_bin_unico.sh
+          test -s esp32/g4_esp32_completo.bin
+
+  funcoes:
+    name: Edge Functions (Supabase)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Tipos e testes com servidores falsos
+        working-directory: backend/supabase
+        run: |
+          deno check functions/*/index.ts
+          deno run -A teste/teste_funcoes.ts
+
+  app:
+    name: App Flutter (análise, testes e build web)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - name: Build web (config de mentira, só para compilar)
+        run: |
+          echo '{"SUPABASE_URL":"https://exemplo.supabase.co","SUPABASE_ANON_KEY":"x","TELEGRAM_BOT":""}' > config.json
+          flutter build web --release --dart-define-from-file=config.json

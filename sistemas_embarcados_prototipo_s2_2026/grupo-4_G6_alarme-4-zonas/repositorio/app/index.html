@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1f1633">
+  <title>Alarme G6</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="api.js"></script>
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="form-login" class="login-form" method="post" novalidate>
+      <h1 class="login-titulo" tabindex="-1">Alarme <span class="chip chip-lima">G6</span></h1>
+      <p class="login-casa">Painel da central: hall, sala, quarto e escritório, com dois sensores em cada.</p>
+      <div class="campo">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      </div>
+      <p id="login-aviso" class="aviso" role="alert"></p>
+      <noscript><p class="aviso">O painel precisa de JavaScript. Ative no navegador e recarregue a página.</p></noscript>
+      <button type="submit" class="botao-principal">Entrar</button>
+    </form>
+    <p class="login-nota">A Basys decide o alarme sozinha, mesmo sem internet. Este painel só observa e pede.</p>
+  </main>
+
+  <header id="topo" class="topo" hidden>
+    <h1 class="marca" tabindex="-1">Alarme G6</h1>
+    <div class="sessao">
+      <span id="usuario-atual" class="sessao-nome"></span>
+      <button type="button" id="sair" class="botao-secundario">Sair</button>
+    </div>
+  </header>
+
+  <div id="faixas" class="faixas" hidden>
+    <p id="faixa-fora" class="faixa faixa-perigo" role="alert" hidden>Central fora do ar: nenhuma notícia da ESP32 há mais de 50 s. A Basys decide o alarme sozinha, sem depender da rede.</p>
+    <p id="faixa-disparo" class="faixa faixa-perigo" role="alert" hidden></p>
+  </div>
+
+  <main id="painel" class="painel" hidden>
+    <section id="tela-estado" class="tela estado" aria-labelledby="titulo-estado">
+      <p id="faixa-teste" class="faixa faixa-atencao" hidden>Teste ligado na Basys: os eventos saem marcados como teste.</p>
+      <p id="estado-aviso" class="aviso" role="alert"></p>
+
+      <h2 id="titulo-estado" class="estado-frase" aria-live="polite"><span id="estado-prefixo">Central</span> <span id="estado-central" class="chip" hidden></span></h2>
+      <p id="estado-atraso" class="estado-detalhe" hidden>A sirene toca <span id="estado-em-cerca">em cerca de <strong id="estado-resta" class="contagem"></strong></span><span id="estado-instantes" hidden>em instantes</span>, se ninguém desarmar.<span id="estado-primeira"></span></p>
+      <p id="estado-disparo" class="estado-detalhe" hidden>Sirene, estrobo e cerca ligados até o desarme.</p>
+      <p id="estado-degradado" class="estado-detalhe" hidden><span class="etiqueta">Modo degradado</span> Alguma zona está isolada ou com DEG.</p>
+      <p class="estado-idade"><span id="estado-idade" class="pilula">Lendo a central…</span></p>
+
+      <div class="comandos">
+        <h3 class="tela-subtitulo">Armar e desarmar</h3>
+        <button type="button" id="cmd-acao" class="botao-principal" disabled>Armar</button>
+        <form id="cmd-senha" class="cmd-senha" method="post" hidden novalidate>
+          <div class="campo">
+            <label for="cmd-senha-campo">Sua senha, para confirmar o desarme</label>
+            <input id="cmd-senha-campo" name="senha" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="cmd-botoes">
+            <button type="submit" class="botao-principal">Confirmar desarme</button>
+            <button type="button" id="cmd-cancelar" class="botao-secundario">Cancelar</button>
+          </div>
+        </form>
+        <p id="cmd-ajuda" class="cmd-ajuda">Lendo a central…</p>
+        <p id="cmd-aviso" class="aviso" role="alert"></p>
+        <div id="cmd-status" class="cmd-status" hidden>
+          <p class="cmd-linha" role="status"><span id="cmd-situacao" class="cmd-situacao"></span> <span id="cmd-explica"></span></p>
+          <p class="cmd-meta"><span id="cmd-quem"></span> <span id="cmd-tempo" aria-hidden="true"></span> <code id="cmd-id"></code></p>
+        </div>
+        <script type="module" src="comandos.js"></script>
+      </div>
+
+      <h3 id="titulo-zonas" class="tela-subtitulo">Zonas</h3>
+      <ol class="zonas" aria-labelledby="titulo-zonas">
+        <li class="zona" data-zona="1">
+          <span class="zona-numero">1</span>
+          <span class="zona-nome">Hall</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="PIR">PIR</span>
+            <span class="sensor" data-sensor="b" data-nome="laser">laser</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="2">
+          <span class="zona-numero">2</span>
+          <span class="zona-nome">Sala</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="reed">reed</span>
+            <span class="sensor" data-sensor="b" data-nome="ultrassom">ultrassom</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="3">
+          <span class="zona-numero">3</span>
+          <span class="zona-nome">Quarto</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="vibração">vibração</span>
+            <span class="sensor" data-sensor="b" data-nome="força">força</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="4">
+          <span class="zona-numero">4</span>
+          <span class="zona-nome">Escritório</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="som">som</span>
+            <span class="sensor" data-sensor="b" data-nome="toque">toque</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="tela-subtitulo">Conexão</h3>
+      <dl class="conexao">
+        <div><dt>ESP32</dt><dd id="con-esp32">…</dd></div>
+        <div><dt>Wi-Fi</dt><dd id="con-wifi">…</dd></div>
+        <div><dt>FPGA</dt><dd id="con-fpga">…</dd></div>
+        <div><dt>Fila de eventos</dt><dd id="con-fila">…</dd></div>
+        <div><dt>Última mudança</dt><dd id="con-mudanca">…</dd></div>
+        <div><dt>Backend</dt><dd id="con-backend">…</dd></div>
+      </dl>
+
+      <h3 id="titulo-ultimos" class="tela-subtitulo">Últimos comandos</h3>
+      <p id="ultimos-vazio" class="vazio">Lendo os comandos…</p>
+      <ol id="ultimos" class="ultimos" aria-labelledby="titulo-ultimos"></ol>
+      <template id="modelo-ultimo">
+        <li class="ultimo">
+          <span class="ultimo-hora"></span>
+          <span class="ultimo-acao"></span>
+          <span class="ultimo-situacao cmd-situacao"></span>
+          <span class="ultimo-meta"><span class="ultimo-quem"></span> <code class="ultimo-id"></code></span>
+        </li>
+      </template>
+      <script type="module" src="estado.js"></script>
+    </section>
+
+    <nav class="abas" aria-label="Telas do painel">
+      <a href="#estado" data-aba="estado">Estado</a>
+      <a href="#historico" data-aba="historico">Histórico</a>
+      <a href="#numeros" data-aba="numeros">Números</a>
+      <a href="#agente" data-aba="agente">Agente</a>
+    </nav>
+
+    <section id="tela-historico" class="tela historico" aria-labelledby="titulo-historico">
+      <h2 id="titulo-historico" class="tela-titulo">Histórico</h2>
+
+      <div class="filtros">
+        <div class="filtro filtro-periodo">
+          <span id="hist-rotulo-periodo" class="filtro-rotulo">Período</span>
+          <div class="periodo" role="group" aria-labelledby="hist-rotulo-periodo">
+            <button type="button" class="botao-filtro" data-dias="1" aria-pressed="false">1 dia</button>
+            <button type="button" class="botao-filtro" data-dias="7" aria-pressed="true">7 dias</button>
+            <button type="button" class="botao-filtro" data-dias="30" aria-pressed="false">30 dias</button>
+          </div>
+        </div>
+        <div class="filtro">
+          <label for="hist-zona" class="filtro-rotulo">Zona</label>
+          <span class="seleciona">
+            <select id="hist-zona" class="select"><option value="">Todas as zonas</option></select>
+            <svg class="seta" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="filtro">
+          <label for="hist-tipo" class="filtro-rotulo">Evento</label>
+          <span class="seleciona">
+            <select id="hist-tipo" class="select"><option value="">Todos os eventos</option></select>
+            <svg class="seta" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <label class="filtro-teste"><input type="checkbox" id="hist-teste" checked> Mostrar eventos de teste</label>
+      </div>
+
+      <p id="hist-aviso" class="aviso" role="alert"></p>
+      <p id="hist-resumo" class="hist-resumo"></p>
+      <p id="hist-vazio" class="vazio">Lendo os eventos…</p>
+      <div id="hist-lista" class="hist-lista" hidden>
+        <table class="hist-tabela" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Hora</th><th role="columnheader" scope="col">Zona</th><th role="columnheader" scope="col">Evento</th><th role="columnheader" scope="col">Estado</th><th role="columnheader" scope="col">Motivo</th><th role="columnheader" scope="col">Marcas</th></tr>
+          </thead>
+          <tbody id="hist-corpo" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <template id="modelo-evento">
+        <tr role="row">
+          <td role="cell" class="hist-hora"></td>
+          <td role="cell" class="hist-zona"></td>
+          <td role="cell" class="hist-evento"></td>
+          <td role="cell" class="hist-estado"></td>
+          <td role="cell" class="hist-motivo"></td>
+          <td role="cell" class="hist-marcas"><span class="etiqueta" data-etiqueta="deg" hidden>DEG</span> <span class="etiqueta" data-etiqueta="teste" hidden>Teste</span></td>
+        </tr>
+      </template>
+      <script type="module" src="historico.js"></script>
+    </section>
+
+    <section id="tela-numeros" class="tela numeros" aria-labelledby="titulo-numeros">
+      <h2 id="titulo-numeros" class="tela-titulo">Números</h2>
+
+      <form id="num-filtros" class="filtros filtros-numeros" method="post" novalidate>
+        <div class="filtro filtro-periodo">
+          <span id="num-rotulo-periodo" class="filtro-rotulo">Período</span>
+          <div class="periodo" role="group" aria-labelledby="num-rotulo-periodo">
+            <button type="button" class="botao-filtro" data-dias="1" aria-pressed="false">1 dia</button>
+            <button type="button" class="botao-filtro" data-dias="7" aria-pressed="true">7 dias</button>
+            <button type="button" class="botao-filtro" data-dias="30" aria-pressed="false">30 dias</button>
+          </div>
+        </div>
+        <div class="filtro campo">
+          <label for="num-desde" class="filtro-rotulo">De</label>
+          <input id="num-desde" name="desde" type="date">
+        </div>
+        <div class="filtro campo">
+          <label for="num-ate" class="filtro-rotulo">Até</label>
+          <input id="num-ate" name="ate" type="date">
+        </div>
+        <button type="submit" class="botao-secundario num-aplicar">Aplicar</button>
+      </form>
+
+      <p id="num-aviso" class="aviso" role="alert"></p>
+      <p id="num-vazio" class="vazio">Lendo os números…</p>
+      <div id="num-conteudo" hidden>
+        <p class="num-contexto"><span id="num-periodo"></span> Sem os eventos de teste.</p>
+        <p class="num-frase">Nesse período, a central disparou <strong id="num-disparos"></strong>.</p>
+        <p id="num-frase-proporcao" class="num-frase">Disparos em modo degradado: <strong id="num-proporcao"></strong>.</p>
+        <p id="num-sem-disparos" class="num-frase" hidden>Sem disparos para medir a proporção de degradados.</p>
+        <p class="num-frase">Zona mais degradada: <strong id="num-pior"></strong>.</p>
+
+        <h3 id="num-titulo-zonas" class="tela-subtitulo">Por zona</h3>
+        <div class="num-lista">
+          <table class="num-tabela" role="table" aria-labelledby="num-titulo-zonas">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Zona</th><th role="columnheader" scope="col" class="num-n">Alarmes</th><th role="columnheader" scope="col" class="num-n">Confir&shy;mados</th><th role="columnheader" scope="col" class="num-n">Degra&shy;dados</th><th role="columnheader" scope="col" class="num-n">% degra&shy;dados</th><th role="columnheader" scope="col" class="num-n">Falhas</th><th role="columnheader" scope="col" class="num-n">Tempo em falha</th><th role="columnheader" scope="col" class="num-n">Isola&shy;mentos</th></tr>
+            </thead>
+            <tbody id="num-corpo" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <template id="modelo-zona">
+          <tr role="row">
+            <td role="cell" class="num-zona"></td>
+            <td role="cell" class="num-n num-alarmes" data-rotulo="Alarmes"></td>
+            <td role="cell" class="num-n num-confirmados" data-rotulo="Confirmados"></td>
+            <td role="cell" class="num-n num-degradados" data-rotulo="Degradados"></td>
+            <td role="cell" class="num-n num-proporcao" data-rotulo="% degradados"></td>
+            <td role="cell" class="num-n num-falhas" data-rotulo="Falhas"></td>
+            <td role="cell" class="num-n num-tempo" data-rotulo="Tempo em falha"></td>
+            <td role="cell" class="num-n num-isolamentos" data-rotulo="Isolamentos"></td>
+          </tr>
+        </template>
+
+        <h3 class="tela-subtitulo">Conexão</h3>
+        <dl class="conexao">
+          <div><dt>Quedas</dt><dd id="num-quedas"></dd></div>
+          <div><dt>Tempo fora</dt><dd id="num-fora"></dd></div>
+          <div><dt>Reinícios da ESP32</dt><dd id="num-reinicios"></dd></div>
+        </dl>
+      </div>
+      <script type="module" src="estatisticas.js"></script>
+    </section>
+
+    <section id="tela-agente" class="tela agente" aria-labelledby="titulo-agente">
+      <h2 id="titulo-agente" class="tela-titulo">Agente</h2>
+
+      <div id="ag-vazio" class="ag-vazio">
+        <p class="vazio">Pergunte pelo estado da central, pelos eventos e pelos números, ou peça para armar ou desarmar. O agente consulta o backend e só propõe: quem confirma é você. Por exemplo:</p>
+        <div class="ag-exemplos">
+          <button type="button" class="botao-filtro ag-exemplo">Qual zona mais entrou em modo degradado?</button>
+          <button type="button" class="botao-filtro ag-exemplo">Como está a central?</button>
+        </div>
+      </div>
+
+      <div id="ag-conversa" class="ag-conversa" role="log" aria-label="Conversa com o agente"></div>
+
+      <form id="ag-form" class="ag-form" method="post" novalidate>
+        <p id="ag-aviso" class="aviso" role="alert"></p>
+        <div class="campo">
+          <label for="ag-pergunta">Pergunta</label>
+          <div class="ag-caixa">
+            <textarea id="ag-pergunta" name="pergunta" rows="3" maxlength="1000" enterkeyhint="send" spellcheck="true"></textarea>
+            <button type="button" id="ag-voz" class="ag-voz" aria-label="Falar a pergunta" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="ag-enviar" class="botao-secundario">Perguntar</button>
+        <p id="ag-ajuda" class="ag-ajuda" role="status"></p>
+      </form>
+      <template id="modelo-troca">
+        <article class="ag-troca">
+          <p class="ag-pergunta"></p>
+          <p class="ag-via" hidden>Por voz</p>
+          <div class="ag-resposta">
+            <p class="ag-texto"></p>
+            <p class="ag-fonte"></p>
+            <div class="ag-proposta" hidden>
+              <p class="ag-proposta-frase"></p>
+              <form class="ag-proposta-form" method="post" novalidate>
+                <label class="campo ag-senha" hidden>
+                  <span>Sua senha, para confirmar o desarme</span>
+                  <input type="password" name="senha" autocomplete="current-password" required>
+                </label>
+                <p class="aviso ag-proposta-aviso" role="alert"></p>
+                <div class="cmd-botoes">
+                  <button type="submit" class="botao-principal ag-confirmar">Confirmar</button>
+                  <button type="button" class="botao-secundario ag-descartar">Descartar</button>
+                </div>
+              </form>
+              <div class="ag-proposta-status" hidden>
+                <p class="cmd-linha" role="status"><span class="ag-situacao cmd-situacao"></span> <span class="ag-explica"></span></p>
+                <p class="cmd-meta"><code class="ag-id"></code></p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </template>
+      <script type="module" src="agente.js"></script>
+    </section>
+  </main>
+</body>
+</html>

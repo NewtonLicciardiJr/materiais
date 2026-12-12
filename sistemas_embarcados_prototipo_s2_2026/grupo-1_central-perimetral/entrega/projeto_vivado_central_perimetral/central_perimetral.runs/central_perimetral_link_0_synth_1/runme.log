@@ -1,0 +1,457 @@
+
+*** Running vivado
+    with args -log central_perimetral_link_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source central_perimetral_link_0.tcl
+
+
+****** Vivado v2018.2 (64-bit)
+  **** SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+  **** IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source central_perimetral_link_0.tcl -notrace
+Command: synth_design -top central_perimetral_link_0 -part xc7a35tcpg236-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 20508 
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 382.953 ; gain = 100.797
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'central_perimetral_link_0' [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_link_0/synth/central_perimetral_link_0.vhd:79]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter BAUD bound to: 115200 - type: integer 
+	Parameter STATE_PERIOD_MS bound to: 1000 - type: integer 
+INFO: [Synth 8-3491] module 'esp_link' declared at 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:17' bound to instance 'U0' of component 'esp_link' [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_link_0/synth/central_perimetral_link_0.vhd:124]
+INFO: [Synth 8-638] synthesizing module 'esp_link' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:43]
+	Parameter CLK_HZ bound to: 100000000 - type: integer 
+	Parameter BAUD bound to: 115200 - type: integer 
+	Parameter STATE_PERIOD_MS bound to: 1000 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'uart_rx' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/uart.vhd:16]
+	Parameter CLKS_PER_BIT bound to: 868 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'uart_rx' (1#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/uart.vhd:16]
+INFO: [Synth 8-638] synthesizing module 'uart_tx' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/uart.vhd:80]
+	Parameter CLKS_PER_BIT bound to: 868 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'uart_tx' (2#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/uart.vhd:80]
+WARNING: [Synth 8-6014] Unused sequential element hit_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:158]
+WARNING: [Synth 8-6014] Unused sequential element outcome_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:177]
+WARNING: [Synth 8-6014] Unused sequential element reason_b_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:178]
+WARNING: [Synth 8-6014] Unused sequential element central_b_reg was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:179]
+INFO: [Synth 8-256] done synthesizing module 'esp_link' (3#1) [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:43]
+INFO: [Synth 8-256] done synthesizing module 'central_perimetral_link_0' (4#1) [c:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.srcs/sources_1/bd/central_perimetral/ip/central_perimetral_link_0/synth/central_perimetral_link_0.vhd:79]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 438.219 ; gain = 156.062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 438.219 ; gain = 156.062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 438.219 ; gain = 156.062
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Synth 8-802] inferred FSM for state register 'st_reg' in module 'uart_rx'
+INFO: [Synth 8-5546] ROM "st" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "st" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "st" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "bit_idx" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "st" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "frame" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "cnt" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-4471] merging register 'last_snap_reg[4][7:0]' into 'buf_reg[7][7:0]' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+INFO: [Synth 8-4471] merging register 'last_snap_reg[5][7:0]' into 'buf_reg[8][7:0]' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+INFO: [Synth 8-4471] merging register 'last_snap_reg[6][7:0]' into 'buf_reg[9][7:0]' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+INFO: [Synth 8-4471] merging register 'last_snap_reg[7][7:0]' into 'buf_reg[10][7:0]' [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element last_snap_reg[4] was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element last_snap_reg[5] was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element last_snap_reg[6] was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element last_snap_reg[7] was removed.  [C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/src/esp_link.vhd:201]
+INFO: [Synth 8-802] inferred FSM for state register 'rs_reg' in module 'esp_link'
+INFO: [Synth 8-802] inferred FSM for state register 'ts_reg' in module 'esp_link'
+INFO: [Synth 8-5546] ROM "rs" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "memo_reg[0][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[1][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[2][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[3][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "r_data_reg[0]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "r_data_reg[1]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "rs" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "tx_start" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "rs" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "memo_reg[0][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[1][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[2][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "memo_reg[3][valid]" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "r_data_reg[0]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "r_data_reg[1]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "rs" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "tx_start" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "buf[1]" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "outcome" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "buf[2]" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "buf_len" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                               00 |                               00
+                   start |                               01 |                               01
+                    data |                               10 |                               10
+                    stop |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'st_reg' using encoding 'sequential' in module 'uart_rx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  t_idle |                               00 |                               00
+                  t_load |                               01 |                               01
+            t_wait_start |                               10 |                               10
+             t_wait_done |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'ts_reg' using encoding 'sequential' in module 'esp_link'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 rx_sync |                              000 |                              000
+                 rx_type |                              001 |                              001
+                  rx_len |                              010 |                              010
+                 rx_data |                              011 |                              011
+                  rx_crc |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'rs_reg' using encoding 'sequential' in module 'esp_link'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 446.277 ; gain = 164.121
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     27 Bit       Adders := 1     
+	   2 Input     10 Bit       Adders := 2     
+	   2 Input      8 Bit       Adders := 2     
+	   2 Input      5 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 2     
+	   2 Input      3 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---XORs : 
+	   2 Input      8 Bit         XORs := 26    
++---Registers : 
+	               27 Bit    Registers := 1     
+	               10 Bit    Registers := 3     
+	                8 Bit    Registers := 29    
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 16    
+	                1 Bit    Registers := 14    
++---Muxes : 
+	   2 Input     27 Bit        Muxes := 3     
+	   4 Input     27 Bit        Muxes := 1     
+	   4 Input     10 Bit        Muxes := 1     
+	   2 Input     10 Bit        Muxes := 2     
+	   2 Input      8 Bit        Muxes := 31    
+	   4 Input      8 Bit        Muxes := 1     
+	   5 Input      8 Bit        Muxes := 1     
+	   5 Input      5 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 1     
+	   3 Input      4 Bit        Muxes := 2     
+	   4 Input      4 Bit        Muxes := 1     
+	   4 Input      3 Bit        Muxes := 1     
+	   5 Input      3 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 2     
+	   4 Input      2 Bit        Muxes := 2     
+	   2 Input      2 Bit        Muxes := 5     
+	   2 Input      1 Bit        Muxes := 45    
+	   4 Input      1 Bit        Muxes := 18    
+	   3 Input      1 Bit        Muxes := 1     
+	   5 Input      1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module uart_rx 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     10 Bit       Adders := 1     
+	   2 Input      3 Bit       Adders := 1     
++---Registers : 
+	               10 Bit    Registers := 1     
+	                8 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   4 Input     10 Bit        Muxes := 1     
+	   4 Input      3 Bit        Muxes := 1     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 8     
+	   4 Input      1 Bit        Muxes := 4     
+Module uart_tx 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     10 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	               10 Bit    Registers := 2     
+	                4 Bit    Registers := 1     
++---Muxes : 
+	   2 Input     10 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 5     
+	   3 Input      1 Bit        Muxes := 1     
+Module esp_link 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     27 Bit       Adders := 1     
+	   2 Input      8 Bit       Adders := 2     
+	   2 Input      5 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---XORs : 
+	   2 Input      8 Bit         XORs := 26    
++---Registers : 
+	               27 Bit    Registers := 1     
+	                8 Bit    Registers := 28    
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 4     
+	                2 Bit    Registers := 16    
+	                1 Bit    Registers := 11    
++---Muxes : 
+	   2 Input     27 Bit        Muxes := 3     
+	   4 Input     27 Bit        Muxes := 1     
+	   2 Input      8 Bit        Muxes := 31    
+	   4 Input      8 Bit        Muxes := 1     
+	   5 Input      8 Bit        Muxes := 1     
+	   5 Input      5 Bit        Muxes := 1     
+	   3 Input      4 Bit        Muxes := 2     
+	   4 Input      4 Bit        Muxes := 1     
+	   5 Input      3 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 2     
+	   2 Input      2 Bit        Muxes := 4     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 32    
+	   4 Input      1 Bit        Muxes := 14    
+	   5 Input      1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+INFO: [Synth 8-5546] ROM "U0/u_rx/st" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "U0/u_rx/st" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "U0/rs" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (\U0/u_tx/frame_reg[9] )
+INFO: [Synth 8-3886] merging instance 'U0/last_snap_reg[3][7]' (FDE) to 'U0/last_snap_reg[3][3]'
+INFO: [Synth 8-3886] merging instance 'U0/last_snap_reg[3][3]' (FDE) to 'U0/last_snap_reg[2][3]'
+INFO: [Synth 8-3886] merging instance 'U0/last_snap_reg[2][7]' (FDE) to 'U0/last_snap_reg[2][3]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/last_snap_reg[2][3] )
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[10][2]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[9][2]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][2]' (FDE) to 'U0/buf_reg[0][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[10][3]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[9][3]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[6][3]' (FDE) to 'U0/buf_reg[5][3]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[5][3]' (FDE) to 'U0/buf_reg[5][7]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][3]' (FDE) to 'U0/buf_reg[2][1]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][4]' (FDE) to 'U0/buf_reg[2][1]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][5]' (FDE) to 'U0/buf_reg[0][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][6]' (FDE) to 'U0/buf_reg[2][1]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[6][7]' (FDE) to 'U0/buf_reg[5][7]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/buf_reg[5][7] )
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][7]' (FDE) to 'U0/buf_reg[0][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[10][1]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[9][1]' (FDE) to 'U0/buf_reg[10][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[2][1]' (FDE) to 'U0/buf_reg[0][1]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/buf_reg[0][1] )
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[10][0]' (FDE) to 'U0/buf_reg[9][0]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[0][0]' (FDE) to 'U0/buf_len_reg[2]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_len_reg[0]' (FDE) to 'U0/buf_len_reg[1]'
+INFO: [Synth 8-3332] Sequential element (U0/u_tx/frame_reg[9]) is unused and will be removed from module central_perimetral_link_0.
+INFO: [Synth 8-3332] Sequential element (U0/last_snap_reg[2][3]) is unused and will be removed from module central_perimetral_link_0.
+INFO: [Synth 8-3332] Sequential element (U0/buf_reg[5][7]) is unused and will be removed from module central_perimetral_link_0.
+INFO: [Synth 8-3332] Sequential element (U0/buf_reg[0][1]) is unused and will be removed from module central_perimetral_link_0.
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[2][3]' (FDE) to 'U0/buf_len_reg[3]'
+INFO: [Synth 8-3886] merging instance 'U0/buf_reg[2][2]' (FDE) to 'U0/buf_len_reg[1]'
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |     7|
+|2     |LUT1   |     4|
+|3     |LUT2   |    35|
+|4     |LUT3   |    34|
+|5     |LUT4   |    56|
+|6     |LUT5   |    74|
+|7     |LUT6   |   164|
+|8     |MUXF7  |     6|
+|9     |FDRE   |   319|
+|10    |FDSE   |     9|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------+---------+------+
+|      |Instance |Module   |Cells |
++------+---------+---------+------+
+|1     |top      |         |   708|
+|2     |  U0     |esp_link |   708|
+|3     |    u_rx |uart_rx  |   112|
+|4     |    u_tx |uart_tx  |    67|
++------+---------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 8 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+Synthesis Optimization Complete : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 619.629 ; gain = 337.473
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 13 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+92 Infos, 8 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 680.402 ; gain = 411.086
+WARNING: [Constraints 18-5210] No constraint will be written out.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_link_0_synth_1/central_perimetral_link_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1178.352 ; gain = 497.949
+INFO: [Coretcl 2-1174] Renamed 3 cell refs.
+WARNING: [Constraints 18-5210] No constraint will be written out.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_link_0_synth_1/central_perimetral_link_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file central_perimetral_link_0_utilization_synth.rpt -pb central_perimetral_link_0_utilization_synth.pb
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1179.738 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 21:57:50 2026...

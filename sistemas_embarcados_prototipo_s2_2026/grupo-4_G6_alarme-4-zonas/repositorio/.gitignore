@@ -1,0 +1,36 @@
+# Segredos: copie os arquivos de exemplo e preencha localmente
+.env
+esp32/alarme_esp32/segredos.h
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+
+# Saídas geradas
+esp32/testes_pc/sai/
+maquete/cad/saida/
+maquete/cad/saida_lote1/
+*.bin
+*.elf
+
+# Vivado e GHDL (o cria_projeto.tcl gera o projeto em fpga/vivado/)
+fpga/vivado/
+.Xil/
+*.jou
+*.log
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.cf
+*.ghw
+*.vcd
+
+# Sistema
+.DS_Store
+Thumbs.db

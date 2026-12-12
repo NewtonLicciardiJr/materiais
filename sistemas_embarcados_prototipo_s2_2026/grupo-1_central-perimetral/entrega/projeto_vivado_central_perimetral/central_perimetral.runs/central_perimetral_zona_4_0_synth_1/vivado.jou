@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Tue Dec  8 21:56:46 2026
+# Process ID: 28984
+# Current directory: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_zona_4_0_synth_1
+# Command line: vivado.exe -log central_perimetral_zona_4_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source central_perimetral_zona_4_0.tcl
+# Log file: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_zona_4_0_synth_1/central_perimetral_zona_4_0.vds
+# Journal file: C:/Users/Freir/AppData/Local/newton-repo/fpga/basys3/build/vivado/central_perimetral.runs/central_perimetral_zona_4_0_synth_1\vivado.jou
+#-----------------------------------------------------------
+source central_perimetral_zona_4_0.tcl -notrace

@@ -1,0 +1,2025 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec  8 21:55:13 2026" VIVADOVERSION="2018.2">
+
+  <SYSTEMINFO ARCH="artix7" DEVICE="7a35t" NAME="central_perimetral" PACKAGE="cpg236" SPEEDGRADE="-1"/>
+
+  <EXTERNALPORTS>
+    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="clk"/>
+        <CONNECTION INSTANCE="hcsr" PORT="clk"/>
+        <CONNECTION INSTANCE="cond_z1" PORT="clk"/>
+        <CONNECTION INSTANCE="cond_z2" PORT="clk"/>
+        <CONNECTION INSTANCE="cond_z3" PORT="clk"/>
+        <CONNECTION INSTANCE="cond_z4" PORT="clk"/>
+        <CONNECTION INSTANCE="zona_1" PORT="clk"/>
+        <CONNECTION INSTANCE="zona_2" PORT="clk"/>
+        <CONNECTION INSTANCE="zona_3" PORT="clk"/>
+        <CONNECTION INSTANCE="zona_4" PORT="clk"/>
+        <CONNECTION INSTANCE="central" PORT="clk"/>
+        <CONNECTION INSTANCE="link" PORT="clk"/>
+        <CONNECTION INSTANCE="sup" PORT="clk"/>
+        <CONNECTION INSTANCE="disp" PORT="clk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btnC" SIGIS="undef" SIGNAME="External_Ports_btnC">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="btnC"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btnU" SIGIS="undef" SIGNAME="External_Ports_btnU">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="btnU"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btnL" SIGIS="undef" SIGNAME="External_Ports_btnL">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="btnL"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btnR" SIGIS="undef" SIGNAME="External_Ports_btnR">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="btnR"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="15" NAME="sw" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_sw">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="sw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="15" NAME="led" RIGHT="0" SIGIS="undef" SIGNAME="painel_led">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="led"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="6" NAME="seg" RIGHT="0" SIGIS="undef" SIGNAME="disp_seg">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="disp" PORT="seg"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="dp" SIGIS="undef" SIGNAME="disp_dp">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="disp" PORT="dp"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="3" NAME="an" RIGHT="0" SIGIS="undef" SIGNAME="disp_an">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="disp" PORT="an"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z1_pir" SIGIS="undef" SIGNAME="External_Ports_z1_pir">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z1" PORT="a_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z1_opt" SIGIS="undef" SIGNAME="External_Ports_z1_opt">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z1" PORT="b_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z1_falha" SIGIS="undef" SIGNAME="External_Ports_z1_falha">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z1" PORT="falha_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z2_reed" SIGIS="undef" SIGNAME="External_Ports_z2_reed">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z2" PORT="a_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z2_echo" SIGIS="undef" SIGNAME="External_Ports_z2_echo">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="hcsr" PORT="echo"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z2_falha" SIGIS="undef" SIGNAME="External_Ports_z2_falha">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z2" PORT="falha_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z3_vib" SIGIS="undef" SIGNAME="External_Ports_z3_vib">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z3" PORT="a_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z3_ir" SIGIS="undef" SIGNAME="External_Ports_z3_ir">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z3" PORT="b_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z3_falha" SIGIS="undef" SIGNAME="External_Ports_z3_falha">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z3" PORT="falha_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z4_mic" SIGIS="undef" SIGNAME="External_Ports_z4_mic">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z4" PORT="a_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z4_cap" SIGIS="undef" SIGNAME="External_Ports_z4_cap">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z4" PORT="b_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="z4_falha" SIGIS="undef" SIGNAME="External_Ports_z4_falha">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="cond_z4" PORT="falha_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="esp_rx" SIGIS="undef" SIGNAME="External_Ports_esp_rx">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="link" PORT="rx"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="esp_hb" SIGIS="undef" SIGNAME="External_Ports_esp_hb">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sup" PORT="heartbeat"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="z2_trig" SIGIS="undef" SIGNAME="hcsr_trig">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="hcsr" PORT="trig"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="esp_tx" SIGIS="undef" SIGNAME="link_tx">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="link" PORT="tx"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="esp_deg" SIGIS="undef" SIGNAME="painel_degradado">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="painel" PORT="degradado"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="esp_rst" SIGIS="undef" SIGNAME="sup_esp_reset">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sup" PORT="esp_reset"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="sirene" SIGIS="undef" SIGNAME="central_sirene">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="central" PORT="sirene"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="estrobo" SIGIS="undef" SIGNAME="central_estrobo">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="central" PORT="estrobo"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="nevoa" SIGIS="undef" SIGNAME="central_nevoa">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="central" PORT="nevoa"/>
+      </CONNECTIONS>
+    </PORT>
+  </EXTERNALPORTS>
+
+  <EXTERNALINTERFACES/>
+
+  <MODULES>
+    <MODULE FULLNAME="/bus_a_q" HWVERSION="2.1" INSTANCE="bus_a_q" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_a_q_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="cond_z1_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="cond_z2_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="cond_z3_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="cond_z4_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_a_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="sens_a"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_al" HWVERSION="2.1" INSTANCE="bus_al" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_al_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="al"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="al"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="al"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="al"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_al_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="al"/>
+            <CONNECTION INSTANCE="central" PORT="al_zonas"/>
+            <CONNECTION INSTANCE="link" PORT="al"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_b_q" HWVERSION="2.1" INSTANCE="bus_b_q" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_b_q_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="cond_z1_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="cond_z2_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="cond_z3_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="cond_z4_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_b_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="sens_b"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_conf" HWVERSION="2.1" INSTANCE="bus_conf" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_conf_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="conf"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="conf"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="conf"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="conf"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_conf_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="conf_zonas"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_deg" HWVERSION="2.1" INSTANCE="bus_deg" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_deg_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_deg_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="deg"/>
+            <CONNECTION INSTANCE="central" PORT="deg_zonas"/>
+            <CONNECTION INSTANCE="link" PORT="deg"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_estados" HWVERSION="2.1" INSTANCE="bus_estados" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="12"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_estados_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="2" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="estado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="estado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="estado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="estado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="11" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_estados_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="zone_state"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_f_q" HWVERSION="2.1" INSTANCE="bus_f_q" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_f_q_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="cond_z1_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="cond_z2_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="cond_z3_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="cond_z4_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_f_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="fault"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_pronta" HWVERSION="2.1" INSTANCE="bus_pronta" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_pronta_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="pronta"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="pronta"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="pronta"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="pronta"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_pronta_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="pronta"/>
+            <CONNECTION INSTANCE="central" PORT="pronta_zonas"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/bus_teste" HWVERSION="2.1" INSTANCE="bus_teste" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconcat" VLNV="xilinx.com:ip:xlconcat:2.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="IN0_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN1_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN2_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN3_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN4_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN5_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN6_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN7_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN8_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN10_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN14_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN17_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN18_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN22_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN23_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN24_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN25_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN26_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN27_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN28_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN29_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN30_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="IN31_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="dout_width" VALUE="4"/>
+        <PARAMETER NAME="NUM_PORTS" VALUE="4"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_bus_teste_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="In0" RIGHT="0" SIGIS="undef" SIGNAME="cond_z1_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In1" RIGHT="0" SIGIS="undef" SIGNAME="cond_z2_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In2" RIGHT="0" SIGIS="undef" SIGNAME="cond_z3_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="In3" RIGHT="0" SIGIS="undef" SIGNAME="cond_z4_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="bus_teste_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/central" HWVERSION="1.0" INSTANCE="central" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mef_central" VLNV="xilinx.com:module_ref:mef_central:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="NEVOA_MAX_S" VALUE="15"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_central_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="tick_1s" SIGIS="undef" SIGNAME="painel_tick_1s">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="tick_1s"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="al_zonas" RIGHT="0" SIGIS="undef" SIGNAME="bus_al_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="conf_zonas" RIGHT="0" SIGIS="undef" SIGNAME="bus_conf_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_conf" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="deg_zonas" RIGHT="0" SIGIS="undef" SIGNAME="bus_deg_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="pronta_zonas" RIGHT="0" SIGIS="undef" SIGNAME="bus_pronta_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="en_zonas" RIGHT="0" SIGIS="undef" SIGNAME="painel_en_zonas">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="en_zonas"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="arm_local" SIGIS="undef" SIGNAME="painel_arm_pulse">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="arm_pulse"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="disarm_local" SIGIS="undef" SIGNAME="painel_disarm_pulse">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="disarm_pulse"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="cmd_valid" SIGIS="undef" SIGNAME="link_cmd_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="cmd_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="cmd_disarm" SIGIS="undef" SIGNAME="link_cmd_disarm">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="cmd_disarm"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="atraso_sel" RIGHT="0" SIGIS="undef" SIGNAME="painel_atraso">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="atraso"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="res_valid" SIGIS="undef" SIGNAME="central_res_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="res_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="res_ok" SIGIS="undef" SIGNAME="central_res_ok">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="res_ok"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="res_reason" RIGHT="0" SIGIS="undef" SIGNAME="central_res_reason">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="res_reason"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="central" RIGHT="0" SIGIS="undef" SIGNAME="central_central">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="central"/>
+            <CONNECTION INSTANCE="disp" PORT="central"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="armada" SIGIS="undef" SIGNAME="central_armada">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="central_arm"/>
+            <CONNECTION INSTANCE="zona_2" PORT="central_arm"/>
+            <CONNECTION INSTANCE="zona_3" PORT="central_arm"/>
+            <CONNECTION INSTANCE="zona_4" PORT="central_arm"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="6" NAME="seg_rest" RIGHT="0" SIGIS="undef" SIGNAME="central_seg_rest">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="disp" PORT="seg_rest"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="zona_prio" RIGHT="0" SIGIS="undef" SIGNAME="central_zona_prio">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="disp" PORT="zona"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="recusa" SIGIS="undef" SIGNAME="central_recusa">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="recusa"/>
+            <CONNECTION INSTANCE="disp" PORT="recusa"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="sirene" SIGIS="undef" SIGNAME="central_sirene">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="sirene"/>
+            <CONNECTION INSTANCE="External_Ports" PORT="sirene"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="estrobo" SIGIS="undef" SIGNAME="central_estrobo">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="estrobo"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="nevoa" SIGIS="undef" SIGNAME="central_nevoa">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="nevoa"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/cond_z1" HWVERSION="1.0" INSTANCE="cond_z1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="cond_zona" VLNV="xilinx.com:module_ref:cond_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="DEBOUNCE_MS" VALUE="5"/>
+        <PARAMETER NAME="A_ACTIVE_LOW" VALUE="false"/>
+        <PARAMETER NAME="A_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="B_ACTIVE_LOW" VALUE="true"/>
+        <PARAMETER NAME="B_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_cond_z1_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_raw" SIGIS="undef" SIGNAME="External_Ports_z1_pir">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z1_pir"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_raw" SIGIS="undef" SIGNAME="External_Ports_z1_opt">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z1_opt"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_raw" SIGIS="undef" SIGNAME="External_Ports_z1_falha">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z1_falha"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_int" SIGIS="undef" SIGNAME="sem_falha_interna_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sem_falha_interna" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="test_mode" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="test_mode_z1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="a_q" SIGIS="undef" SIGNAME="cond_z1_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="a_q"/>
+            <CONNECTION INSTANCE="bus_a_q" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="b_q" SIGIS="undef" SIGNAME="cond_z1_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="b_q"/>
+            <CONNECTION INSTANCE="bus_b_q" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="f_q" SIGIS="undef" SIGNAME="cond_z1_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="f_q"/>
+            <CONNECTION INSTANCE="bus_f_q" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="teste" SIGIS="undef" SIGNAME="cond_z1_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_teste" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/cond_z2" HWVERSION="1.0" INSTANCE="cond_z2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="cond_zona" VLNV="xilinx.com:module_ref:cond_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="DEBOUNCE_MS" VALUE="5"/>
+        <PARAMETER NAME="A_ACTIVE_LOW" VALUE="true"/>
+        <PARAMETER NAME="A_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="B_ACTIVE_LOW" VALUE="false"/>
+        <PARAMETER NAME="B_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_cond_z2_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_raw" SIGIS="undef" SIGNAME="External_Ports_z2_reed">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z2_reed"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_raw" SIGIS="undef" SIGNAME="hcsr_detected">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="hcsr" PORT="detected"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_raw" SIGIS="undef" SIGNAME="External_Ports_z2_falha">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z2_falha"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_int" SIGIS="undef" SIGNAME="hcsr_fault">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="hcsr" PORT="fault"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="test_mode" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="test_mode_z2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="a_q" SIGIS="undef" SIGNAME="cond_z2_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="a_q"/>
+            <CONNECTION INSTANCE="bus_a_q" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="b_q" SIGIS="undef" SIGNAME="cond_z2_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="b_q"/>
+            <CONNECTION INSTANCE="bus_b_q" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="f_q" SIGIS="undef" SIGNAME="cond_z2_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="f_q"/>
+            <CONNECTION INSTANCE="bus_f_q" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="teste" SIGIS="undef" SIGNAME="cond_z2_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_teste" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/cond_z3" HWVERSION="1.0" INSTANCE="cond_z3" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="cond_zona" VLNV="xilinx.com:module_ref:cond_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="DEBOUNCE_MS" VALUE="1"/>
+        <PARAMETER NAME="A_ACTIVE_LOW" VALUE="true"/>
+        <PARAMETER NAME="A_HOLD_MS" VALUE="150"/>
+        <PARAMETER NAME="B_ACTIVE_LOW" VALUE="true"/>
+        <PARAMETER NAME="B_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_cond_z3_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_raw" SIGIS="undef" SIGNAME="External_Ports_z3_vib">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z3_vib"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_raw" SIGIS="undef" SIGNAME="External_Ports_z3_ir">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z3_ir"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_raw" SIGIS="undef" SIGNAME="External_Ports_z3_falha">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z3_falha"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_int" SIGIS="undef" SIGNAME="sem_falha_interna_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sem_falha_interna" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="test_mode" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="test_mode_z3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="a_q" SIGIS="undef" SIGNAME="cond_z3_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="a_q"/>
+            <CONNECTION INSTANCE="bus_a_q" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="b_q" SIGIS="undef" SIGNAME="cond_z3_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="b_q"/>
+            <CONNECTION INSTANCE="bus_b_q" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="f_q" SIGIS="undef" SIGNAME="cond_z3_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="f_q"/>
+            <CONNECTION INSTANCE="bus_f_q" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="teste" SIGIS="undef" SIGNAME="cond_z3_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_teste" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/cond_z4" HWVERSION="1.0" INSTANCE="cond_z4" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="cond_zona" VLNV="xilinx.com:module_ref:cond_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="DEBOUNCE_MS" VALUE="1"/>
+        <PARAMETER NAME="A_ACTIVE_LOW" VALUE="false"/>
+        <PARAMETER NAME="A_HOLD_MS" VALUE="150"/>
+        <PARAMETER NAME="B_ACTIVE_LOW" VALUE="false"/>
+        <PARAMETER NAME="B_HOLD_MS" VALUE="0"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_cond_z4_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_raw" SIGIS="undef" SIGNAME="External_Ports_z4_mic">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z4_mic"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_raw" SIGIS="undef" SIGNAME="External_Ports_z4_cap">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z4_cap"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_raw" SIGIS="undef" SIGNAME="External_Ports_z4_falha">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z4_falha"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="falha_int" SIGIS="undef" SIGNAME="sem_falha_interna_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sem_falha_interna" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="test_mode" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="test_mode_z4"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="a_q" SIGIS="undef" SIGNAME="cond_z4_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="a_q"/>
+            <CONNECTION INSTANCE="bus_a_q" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="b_q" SIGIS="undef" SIGNAME="cond_z4_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="b_q"/>
+            <CONNECTION INSTANCE="bus_b_q" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="f_q" SIGIS="undef" SIGNAME="cond_z4_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="f_q"/>
+            <CONNECTION INSTANCE="bus_f_q" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="teste" SIGIS="undef" SIGNAME="cond_z4_teste">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_teste" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/disp" HWVERSION="1.0" INSTANCE="disp" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="disp_7seg" VLNV="xilinx.com:module_ref:disp_7seg:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_disp_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="central" RIGHT="0" SIGIS="undef" SIGNAME="central_central">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="central"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="degradado" SIGIS="undef" SIGNAME="painel_degradado_display">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="degradado_display"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="teste" SIGIS="undef" SIGNAME="painel_teste_ativo">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="teste_ativo"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="recusa" SIGIS="undef" SIGNAME="central_recusa">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="recusa"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="6" NAME="seg_rest" RIGHT="0" SIGIS="undef" SIGNAME="central_seg_rest">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="seg_rest"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="zona" RIGHT="0" SIGIS="undef" SIGNAME="central_zona_prio">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="zona_prio"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="6" NAME="seg" RIGHT="0" SIGIS="undef" SIGNAME="disp_seg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="seg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="dp" SIGIS="undef" SIGNAME="disp_dp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="dp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="an" RIGHT="0" SIGIS="undef" SIGNAME="disp_an">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="an"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/hcsr" HWVERSION="1.0" INSTANCE="hcsr" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="hcsr04" VLNV="xilinx.com:module_ref:hcsr04:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TRIG_US" VALUE="10"/>
+        <PARAMETER NAME="WAIT_ECHO_US" VALUE="5000"/>
+        <PARAMETER NAME="DIST_LIMIT_US" VALUE="290"/>
+        <PARAMETER NAME="ECHO_STUCK_US" VALUE="50000"/>
+        <PARAMETER NAME="MEAS_PERIOD_US" VALUE="60000"/>
+        <PARAMETER NAME="FAULT_LIMIT" VALUE="2"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_hcsr_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="echo" SIGIS="undef" SIGNAME="External_Ports_z2_echo">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z2_echo"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="trig" SIGIS="undef" SIGNAME="hcsr_trig">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="z2_trig"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="detected" SIGIS="undef" SIGNAME="hcsr_detected">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="b_raw"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="fault" SIGIS="undef" SIGNAME="hcsr_fault">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="falha_int"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/link" HWVERSION="1.0" INSTANCE="link" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="esp_link" VLNV="xilinx.com:module_ref:esp_link:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="BAUD" VALUE="115200"/>
+        <PARAMETER NAME="STATE_PERIOD_MS" VALUE="1000"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_link_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rx" SIGIS="undef" SIGNAME="External_Ports_esp_rx">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="esp_rx"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="tx" SIGIS="undef" SIGNAME="link_tx">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="esp_tx"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="central" RIGHT="0" SIGIS="undef" SIGNAME="central_central">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="central"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="degraded" SIGIS="undef" SIGNAME="painel_degradado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="degradado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="test" SIGIS="undef" SIGNAME="painel_teste_ativo">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="teste_ativo"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="zone_state" RIGHT="0" SIGIS="undef" SIGNAME="bus_estados_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_estados" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="al" RIGHT="0" SIGIS="undef" SIGNAME="bus_al_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="deg" RIGHT="0" SIGIS="undef" SIGNAME="bus_deg_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault" RIGHT="0" SIGIS="undef" SIGNAME="bus_f_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_f_q" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="sens_a" RIGHT="0" SIGIS="undef" SIGNAME="bus_a_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_a_q" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="sens_b" RIGHT="0" SIGIS="undef" SIGNAME="bus_b_q_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_b_q" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="cmd_valid" SIGIS="undef" SIGNAME="link_cmd_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="cmd_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="cmd_disarm" SIGIS="undef" SIGNAME="link_cmd_disarm">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="cmd_disarm"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="res_valid" SIGIS="undef" SIGNAME="central_res_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="res_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="res_ok" SIGIS="undef" SIGNAME="central_res_ok">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="res_ok"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="res_reason" RIGHT="0" SIGIS="undef" SIGNAME="central_res_reason">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="res_reason"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/painel" HWVERSION="1.0" INSTANCE="painel" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="painel_local" VLNV="xilinx.com:module_ref:painel_local:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_painel_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btnC" SIGIS="undef" SIGNAME="External_Ports_btnC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btnC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btnU" SIGIS="undef" SIGNAME="External_Ports_btnU">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btnU"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btnL" SIGIS="undef" SIGNAME="External_Ports_btnL">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btnL"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btnR" SIGIS="undef" SIGNAME="External_Ports_btnR">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btnR"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="sw" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_sw">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sw"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="al" RIGHT="0" SIGIS="undef" SIGNAME="bus_al_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="deg" RIGHT="0" SIGIS="undef" SIGNAME="bus_deg_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="pronta" RIGHT="0" SIGIS="undef" SIGNAME="bus_pronta_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="teste" RIGHT="0" SIGIS="undef" SIGNAME="bus_teste_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_teste" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="recusa" SIGIS="undef" SIGNAME="central_recusa">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="recusa"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hb_lost" SIGIS="undef" SIGNAME="sup_hb_lost">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sup" PORT="hb_lost"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="sirene" SIGIS="undef" SIGNAME="central_sirene">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="sirene"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="hcsr" PORT="rst"/>
+            <CONNECTION INSTANCE="cond_z1" PORT="rst"/>
+            <CONNECTION INSTANCE="cond_z2" PORT="rst"/>
+            <CONNECTION INSTANCE="cond_z3" PORT="rst"/>
+            <CONNECTION INSTANCE="cond_z4" PORT="rst"/>
+            <CONNECTION INSTANCE="zona_1" PORT="rst"/>
+            <CONNECTION INSTANCE="zona_2" PORT="rst"/>
+            <CONNECTION INSTANCE="zona_3" PORT="rst"/>
+            <CONNECTION INSTANCE="zona_4" PORT="rst"/>
+            <CONNECTION INSTANCE="central" PORT="rst"/>
+            <CONNECTION INSTANCE="link" PORT="rst"/>
+            <CONNECTION INSTANCE="sup" PORT="rst"/>
+            <CONNECTION INSTANCE="disp" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="tick_1s" SIGIS="undef" SIGNAME="painel_tick_1s">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="tick_1s"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="arm_pulse" SIGIS="undef" SIGNAME="painel_arm_pulse">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="arm_local"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="disarm_pulse" SIGIS="undef" SIGNAME="painel_disarm_pulse">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="disarm_local"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="ack_deg" SIGIS="undef" SIGNAME="painel_ack_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="ack_deg"/>
+            <CONNECTION INSTANCE="zona_2" PORT="ack_deg"/>
+            <CONNECTION INSTANCE="zona_3" PORT="ack_deg"/>
+            <CONNECTION INSTANCE="zona_4" PORT="ack_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="en_zonas" RIGHT="0" SIGIS="undef" SIGNAME="painel_en_zonas">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="en_zonas"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="en_z1" SIGIS="undef" SIGNAME="painel_en_z1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_1" PORT="en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="en_z2" SIGIS="undef" SIGNAME="painel_en_z2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_2" PORT="en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="en_z3" SIGIS="undef" SIGNAME="painel_en_z3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_3" PORT="en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="en_z4" SIGIS="undef" SIGNAME="painel_en_z4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zona_4" PORT="en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="atraso" RIGHT="0" SIGIS="undef" SIGNAME="painel_atraso">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="atraso_sel"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="supervisao" SIGIS="undef" SIGNAME="painel_supervisao">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sup" PORT="enable"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="test_mode_z1" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="test_mode"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="test_mode_z2" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="test_mode"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="test_mode_z3" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="test_mode"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="test_mode_z4" RIGHT="0" SIGIS="undef" SIGNAME="painel_test_mode_z4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="test_mode"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="degradado" SIGIS="undef" SIGNAME="painel_degradado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="degraded"/>
+            <CONNECTION INSTANCE="External_Ports" PORT="esp_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="degradado_display" SIGIS="undef" SIGNAME="painel_degradado_display">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="disp" PORT="degradado"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="teste_ativo" SIGIS="undef" SIGNAME="painel_teste_ativo">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="link" PORT="test"/>
+            <CONNECTION INSTANCE="disp" PORT="teste"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="led" RIGHT="0" SIGIS="undef" SIGNAME="painel_led">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="led"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/sem_falha_interna" HWVERSION="1.1" INSTANCE="sem_falha_interna" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconstant" VLNV="xilinx.com:ip:xlconstant:1.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CONST_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="CONST_VAL" VALUE="0x0"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_sem_falha_interna_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" LEFT="0" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="sem_falha_interna_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="falha_int"/>
+            <CONNECTION INSTANCE="cond_z3" PORT="falha_int"/>
+            <CONNECTION INSTANCE="cond_z4" PORT="falha_int"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/sup" HWVERSION="1.0" INSTANCE="sup" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="esp_supervisor" VLNV="xilinx.com:module_ref:esp_supervisor:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TIMEOUT_MS" VALUE="2000"/>
+        <PARAMETER NAME="PULSE_MS" VALUE="20"/>
+        <PARAMETER NAME="GRACE_MS" VALUE="10000"/>
+        <PARAMETER NAME="MAX_RESETS" VALUE="3"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_sup_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="enable" SIGIS="undef" SIGNAME="painel_supervisao">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="supervisao"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="heartbeat" SIGIS="undef" SIGNAME="External_Ports_esp_hb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="esp_hb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="esp_reset" SIGIS="rst" SIGNAME="sup_esp_reset">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="esp_rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hb_lost" SIGIS="undef" SIGNAME="sup_hb_lost">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="hb_lost"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/zona_1" HWVERSION="1.0" INSTANCE="zona_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mef_zona" VLNV="xilinx.com:module_ref:mef_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TCORR_MS" VALUE="3000"/>
+        <PARAMETER NAME="DIAG_MS" VALUE="50"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_zona_1_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="en" SIGIS="undef" SIGNAME="painel_en_z1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="en_z1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="central_arm" SIGIS="undef" SIGNAME="central_armada">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="armada"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_q" SIGIS="undef" SIGNAME="cond_z1_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_q" SIGIS="undef" SIGNAME="cond_z1_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="f_q" SIGIS="undef" SIGNAME="cond_z1_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z1" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ack_deg" SIGIS="undef" SIGNAME="painel_ack_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="ack_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="al" SIGIS="undef" SIGNAME="zona_1_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="deg" SIGIS="undef" SIGNAME="zona_1_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pronta" SIGIS="undef" SIGNAME="zona_1_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="conf" SIGIS="undef" SIGNAME="zona_1_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_conf" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="estado" RIGHT="0" SIGIS="undef" SIGNAME="zona_1_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_estados" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/zona_2" HWVERSION="1.0" INSTANCE="zona_2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mef_zona" VLNV="xilinx.com:module_ref:mef_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TCORR_MS" VALUE="3000"/>
+        <PARAMETER NAME="DIAG_MS" VALUE="50"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_zona_2_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="en" SIGIS="undef" SIGNAME="painel_en_z2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="en_z2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="central_arm" SIGIS="undef" SIGNAME="central_armada">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="armada"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_q" SIGIS="undef" SIGNAME="cond_z2_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_q" SIGIS="undef" SIGNAME="cond_z2_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="f_q" SIGIS="undef" SIGNAME="cond_z2_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z2" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ack_deg" SIGIS="undef" SIGNAME="painel_ack_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="ack_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="al" SIGIS="undef" SIGNAME="zona_2_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="deg" SIGIS="undef" SIGNAME="zona_2_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pronta" SIGIS="undef" SIGNAME="zona_2_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="conf" SIGIS="undef" SIGNAME="zona_2_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_conf" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="estado" RIGHT="0" SIGIS="undef" SIGNAME="zona_2_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_estados" PORT="In1"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/zona_3" HWVERSION="1.0" INSTANCE="zona_3" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mef_zona" VLNV="xilinx.com:module_ref:mef_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TCORR_MS" VALUE="3000"/>
+        <PARAMETER NAME="DIAG_MS" VALUE="50"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_zona_3_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="en" SIGIS="undef" SIGNAME="painel_en_z3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="en_z3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="central_arm" SIGIS="undef" SIGNAME="central_armada">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="armada"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_q" SIGIS="undef" SIGNAME="cond_z3_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_q" SIGIS="undef" SIGNAME="cond_z3_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="f_q" SIGIS="undef" SIGNAME="cond_z3_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z3" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ack_deg" SIGIS="undef" SIGNAME="painel_ack_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="ack_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="al" SIGIS="undef" SIGNAME="zona_3_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="deg" SIGIS="undef" SIGNAME="zona_3_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pronta" SIGIS="undef" SIGNAME="zona_3_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="conf" SIGIS="undef" SIGNAME="zona_3_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_conf" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="estado" RIGHT="0" SIGIS="undef" SIGNAME="zona_3_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_estados" PORT="In2"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE FULLNAME="/zona_4" HWVERSION="1.0" INSTANCE="zona_4" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mef_zona" VLNV="xilinx.com:module_ref:mef_zona:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CLK_HZ" VALUE="100000000"/>
+        <PARAMETER NAME="TCORR_MS" VALUE="3000"/>
+        <PARAMETER NAME="DIAG_MS" VALUE="50"/>
+        <PARAMETER NAME="Component_Name" VALUE="central_perimetral_zona_4_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="painel_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="en" SIGIS="undef" SIGNAME="painel_en_z4">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="en_z4"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="central_arm" SIGIS="undef" SIGNAME="central_armada">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="central" PORT="armada"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="a_q" SIGIS="undef" SIGNAME="cond_z4_a_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="a_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="b_q" SIGIS="undef" SIGNAME="cond_z4_b_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="b_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="f_q" SIGIS="undef" SIGNAME="cond_z4_f_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cond_z4" PORT="f_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ack_deg" SIGIS="undef" SIGNAME="painel_ack_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="painel" PORT="ack_deg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="al" SIGIS="undef" SIGNAME="zona_4_al">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_al" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="deg" SIGIS="undef" SIGNAME="zona_4_deg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_deg" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pronta" SIGIS="undef" SIGNAME="zona_4_pronta">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_pronta" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="conf" SIGIS="undef" SIGNAME="zona_4_conf">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_conf" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="estado" RIGHT="0" SIGIS="undef" SIGNAME="zona_4_estado">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="bus_estados" PORT="In3"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+  </MODULES>
+
+</EDKSYSTEM>
