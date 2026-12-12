@@ -21,7 +21,9 @@ Prof. Dr. Newton Licciardi Jr.
 
 <img src="divulgacao/colagem_Circuitos_EE_S2.jpg" width="100%" alt="Colagem da turma de Sistemas Embarcados S2 2026">
 
-### 🎬 [Assista ao vídeo da turma](divulgacao/video_horizontal_Turma_EE_S2.mp4)
+### 🎬 [Assista ao vídeo da turma no YouTube](https://youtu.be/ifOBb6DlML4)
+
+[![YouTube](https://img.shields.io/badge/YouTube-Vídeo%20da%20turma-c4302b?style=for-the-badge&logo=youtube)](https://youtu.be/ifOBb6DlML4) [![Instagram Reel](https://img.shields.io/badge/Instagram-Reel-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/reel/Dg3RFrTMdNy/) [![Instagram Post](https://img.shields.io/badge/Instagram-Post-833AB4?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/p/Dg3RQNbGOsw/)
 
 <sub>Mais material de divulgação (colagens e vídeos nos formatos vertical e quadrado) em <a href="divulgacao/">divulgacao/</a></sub>
 
