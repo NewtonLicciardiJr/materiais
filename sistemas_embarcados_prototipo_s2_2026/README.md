@@ -17,6 +17,18 @@ Prof. Dr. Newton Licciardi Jr.
 
 ---
 
+<div align="center">
+
+<img src="divulgacao/colagem_Circuitos_EE_S2.jpg" width="100%" alt="Colagem da turma de Sistemas Embarcados S2 2026">
+
+### 🎬 [Assista ao vídeo da turma](divulgacao/video_horizontal_Turma_EE_S2.mp4)
+
+<sub>Mais material de divulgação (colagens e vídeos nos formatos vertical e quadrado) em <a href="divulgacao/">divulgacao/</a></sub>
+
+</div>
+
+---
+
 ## 🎯 O desafio
 
 Cada grupo de engenheirandos projetou e construiu, numa **maquete de casa**, uma central residencial de alarme com **quatro zonas e dois sensores por zona**. A regra de ouro da disciplina:
