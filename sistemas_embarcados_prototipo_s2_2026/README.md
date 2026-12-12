@@ -23,7 +23,7 @@ Prof. Dr. Newton Licciardi Jr.
 
 ### 🎬 [Assista ao vídeo da turma no YouTube](https://youtu.be/ifOBb6DlML4)
 
-[![YouTube](https://img.shields.io/badge/YouTube-Vídeo%20da%20turma-c4302b?style=for-the-badge&logo=youtube)](https://youtu.be/ifOBb6DlML4) [![Instagram Reel](https://img.shields.io/badge/Instagram-Reel-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/reel/Dg3RFrTMdNy/) [![Instagram Post](https://img.shields.io/badge/Instagram-Post-833AB4?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/p/Dg3RQNbGOsw/)
+[![YouTube](https://img.shields.io/badge/YouTube-Vídeo%20da%20turma-c4302b?style=for-the-badge&logo=youtube)](https://youtu.be/ifOBb6DlML4) [![Instagram Reel](https://img.shields.io/badge/Instagram-Reel-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/reel/Dg3RFrTMdNy/) [![Instagram Post](https://img.shields.io/badge/Instagram-Post-833AB4?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/p/Dg3RQNbGOsw/) [![TikTok](https://img.shields.io/badge/TikTok-Vídeo-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@prof.newtonlicciardi/video/7718549926459821313)
 
 <sub>Mais material de divulgação (colagens e vídeos nos formatos vertical e quadrado) em <a href="divulgacao/">divulgacao/</a></sub>
 
