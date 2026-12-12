@@ -29,6 +29,15 @@ Sensores (4 zonas × 2) → FPGA Basys 3 (MEFs por zona + MEF central) → Siren
                                  ESP32 ⇄ MQTT/TLS ⇄ Nuvem (histórico · painel · alertas · agente de IA)
 ```
 
+### 🧠 Controle distribuído e tolerância a falhas
+
+- **Uma unidade de controle por zona.** Cada zona tem a sua própria máquina de estados, que funciona de forma independente. Ela verifica sem parar o estado dos dois sensores, confirma a evidência dentro de uma janela de tempo e informa à **central** se há alarme ou se a cobertura está degradada. Se uma zona falhar, as outras continuam protegendo a casa.
+- **A central coordena e decide.** A MEF central junta o que as zonas informam, aplica o atraso de entrada e aciona sirene, contramedidas e display.
+- **Falhas foram previstas no projeto:**
+  - **sensor com defeito ou sem confirmação:** a zona entra em modo degradado e avisa, em vez de ignorar o problema;
+  - **travamento da ESP32:** a FPGA Artix-7 funciona como **watchdog**. Ela vigia o heartbeat da ESP32 e reinicia o módulo, sem mudar o estado da central;
+  - **queda de rede ou da nuvem:** os comandos têm validade curta e só valem depois que a FPGA confirma. A central continua decidindo sozinha.
+
 ---
 
 ## 📦 Os projetos
